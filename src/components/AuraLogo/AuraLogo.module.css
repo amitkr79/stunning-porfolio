@@ -1,0 +1,93 @@
+.logoContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--logo-font-size);
+  text-decoration: none;
+  cursor: none; /* Inherit global custom cursor */
+  user-select: none;
+}
+
+.logoTextWrap {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--logo-base-size) * 0.09);
+  overflow: visible;
+  position: relative;
+}
+
+/* AURA Brand Typography */
+.logoBrand {
+  font-family: var(--font-sans), 'Inter Tight', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #f0ece4;
+  text-transform: uppercase;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px) skewY(1deg);
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, color;
+}
+
+/* studio Accent Typography */
+.logoAccent {
+  font-family: var(--font-serif), 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #c8ff00;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px) skewX(-4deg) translateX(-4px);
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, color;
+}
+
+/* High-End Entrance Reveals on Load */
+.animated .logoBrand {
+  animation: revealBrand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animated .logoAccent {
+  animation: revealAccent 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+@keyframes revealBrand {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) skewY(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+  }
+}
+
+@keyframes revealAccent {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) skewX(-4deg) translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewX(0) translateX(0);
+  }
+}
+
+/* Luxury Interactive Hover State */
+.logoContainer:hover .logoBrand {
+  color: #c8ff00;
+  transform: translateY(-1px);
+  text-shadow: 0 0 12px rgba(200, 255, 0, 0.25);
+}
+
+.logoContainer:hover .logoAccent {
+  color: #f0ece4;
+  transform: skewX(-7deg) translate(2px, -1px);
+  text-shadow: 0 0 12px rgba(240, 236, 228, 0.2);
+}

@@ -34,3 +34,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+
+🔜 Next Steps (awaiting your go-ahead)
+Phase 3: FastAPI backend (projects CRUD, contact endpoint, JWT auth)
+Phase 4: /admin CMS panel inside the portfolio
+/projects grid page + /projects/[slug] case study template
+Want me to continue straight into Phase 3 (FastAPI backend)? Or shall we first customize the content with your real name, work type, and colors?

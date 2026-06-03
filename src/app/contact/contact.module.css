@@ -1,0 +1,366 @@
+.contact {
+  min-height: 100svh;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  background: #0a0a0a;
+}
+
+.container {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 5vw;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8rem;
+  align-items: start;
+}
+
+/* Left */
+.left {
+  position: sticky;
+  top: 8rem;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  margin-bottom: 2rem;
+}
+
+.labelDot {
+  color: #c8ff00;
+  font-size: 0.5rem;
+}
+
+.headline {
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: #f0ece4;
+  margin-bottom: 3.5rem;
+}
+
+.headlineItalic {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #c8ff00;
+}
+
+/* Info */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.infoLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.3);
+}
+
+.infoValue {
+  font-size: 1rem;
+  color: rgba(240, 236, 228, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.infoValue:hover {
+  color: #f0ece4;
+}
+
+.available {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c8ff00;
+}
+
+.availDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8ff00;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Right: form */
+.right {
+  padding-top: 2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.35);
+}
+
+.formInput,
+.formTextarea,
+.customSelect {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.9rem 0;
+  font-size: 1rem;
+  color: #f0ece4;
+  outline: none;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder {
+  color: rgba(240, 236, 228, 0.2);
+}
+
+.formInput:focus,
+.formTextarea:focus,
+.customSelectOpen {
+  border-bottom-color: #c8ff00;
+}
+
+.customSelect {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.customSelectPlaceholder {
+  color: rgba(240, 236, 228, 0.2);
+}
+
+.customSelectValue {
+  color: #f0ece4;
+}
+
+.customSelectIcon {
+  color: rgba(240, 236, 228, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.customSelectOpen .customSelectIcon {
+  transform: rotate(180deg);
+}
+
+.dropdownOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: 100%;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 101;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: scaleY(0.95) translateY(-5px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+.dropdownOption {
+  padding: 1rem 1.5rem;
+  font-size: 0.95rem;
+  color: rgba(240, 236, 228, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.dropdownOption:last-child {
+  border-bottom: none;
+}
+
+.dropdownOption:hover {
+  background: rgba(200, 255, 0, 0.05);
+  color: #c8ff00;
+  padding-left: 1.8rem;
+}
+
+.dropdownOptionActive {
+  background: rgba(200, 255, 0, 0.08);
+  color: #c8ff00;
+  font-weight: 600;
+}
+
+
+
+.formTextarea {
+  resize: none;
+}
+
+/* Submit */
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: #c8ff00;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  width: fit-content;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 0 32px rgba(200, 255, 0, 0.35);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(10, 10, 10, 0.3);
+  border-top-color: #0a0a0a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorMsg {
+  font-size: 0.85rem;
+  color: #ff6b6b;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+  border-radius: 8px;
+}
+
+/* Success state */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 3rem;
+  background: rgba(200, 255, 0, 0.05);
+  border: 1px solid rgba(200, 255, 0, 0.15);
+  border-radius: 20px;
+}
+
+.successIcon {
+  font-size: 2.5rem;
+  color: #c8ff00;
+  line-height: 1;
+}
+
+.successTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f0ece4;
+}
+
+.successText {
+  font-size: 1rem;
+  color: rgba(240, 236, 228, 0.55);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.successBtn {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(240, 236, 228, 0.5);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  transition: color 0.2s ease;
+}
+
+.successBtn:hover {
+  color: #f0ece4;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .left {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding-top: 6rem;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}

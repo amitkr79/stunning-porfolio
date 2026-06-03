@@ -1,0 +1,308 @@
+.about {
+  padding: 10rem 0;
+  background: #0a0a0a;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 5vw;
+}
+
+.labelWrap {
+  margin-bottom: 5rem;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.labelDot {
+  color: #c8ff00;
+  font-size: 0.5rem;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 7rem;
+  align-items: start;
+}
+
+/* Left: Interactive Core Radar/Drafting Canvas */
+.imageWrap {
+  position: relative;
+  aspect-ratio: 1/1;
+  width: 100%;
+}
+
+.imageBg {
+  position: absolute;
+  inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+  background: rgba(200, 255, 0, 0.03);
+  border-radius: 24px;
+  border: 1px dashed rgba(200, 255, 0, 0.1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imageWrap:hover .imageBg {
+  transform: translate(-5px, 5px) scale(1.02);
+}
+
+.imageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f0f0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clean, Premium Profile Card Avatar */
+.profileCard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 3rem 2rem 2.5rem;
+  overflow: hidden;
+}
+
+.avatarGlow {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(200, 255, 0, 0.05) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.avatarWrap {
+  position: relative;
+  z-index: 2;
+  width: 76%; /* Significantly enlarged to make a premium statement */
+  max-width: 290px;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.2rem; /* Replaced auto margin with balanced spacing */
+  border-radius: 50%;
+  overflow: hidden; /* Mask to a clean circle */
+  border: 2.5px solid rgba(200, 255, 0, 0.15); /* Slightly enhanced base neon border */
+  background: rgba(15, 15, 15, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(200, 255, 0, 0.03);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.imageWrap:hover .avatarWrap {
+  transform: scale(1.06) translateY(-4px);
+  border-color: #c8ff00; /* Glow bright neon-lime on card hover */
+  box-shadow: 0 12px 40px rgba(200, 255, 0, 0.18), inset 0 0 15px rgba(200, 255, 0, 0.05);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profileCaption {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 0; /* Centered in stack instead of pushed to bottom edge */
+}
+
+.profileName {
+  font-family: var(--font-sans), 'Inter Tight', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f0ece4;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem 0;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s ease;
+}
+
+.imageWrap:hover .profileName {
+  color: #c8ff00;
+}
+
+.profileRole {
+  font-family: var(--font-sans), 'Inter Tight', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.4);
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+
+@keyframes spinText {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Technical Drafting Coordinate Lines */
+.coordinateGrid {
+  position: absolute;
+  inset: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+.gridLineH, .gridLineV {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.gridLineH {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.gridLineV {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.cornerTick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(200, 255, 0, 0.18);
+}
+
+.topL { top: 0; left: 0; border-right: none; border-bottom: none; }
+.topR { top: 0; right: 0; border-left: none; border-bottom: none; }
+.botL { bottom: 0; left: 0; border-right: none; border-top: none; }
+.botR { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+/* Right: Content */
+.content {
+  padding-top: 1rem;
+}
+
+.headline {
+  font-size: clamp(2.5rem, 3.8vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #f0ece4;
+  margin-bottom: 2rem;
+}
+
+.headlineItalic {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(240, 236, 228, 0.45);
+}
+
+.text {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  color: rgba(240, 236, 228, 0.5);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statNumber {
+  display: block;
+  font-size: clamp(2rem, 3.2vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #c8ff00;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.35);
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .about {
+    padding: 5rem 0; /* Significantly reduced from 10rem to eliminate excessive gaps */
+  }
+
+  .labelWrap {
+    margin-bottom: 2.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* Single column stack to resolve horizontal layout overflow */
+    gap: 3.5rem;
+  }
+
+  .imageWrap {
+    max-width: 320px; /* Constrain size of dynamic drafting canvas */
+    margin: 0 auto;  /* Center the canvas beautifully in the stacked layout */
+  }
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 4rem 0;
+  }
+
+  .grid {
+    gap: 2.5rem;
+  }
+
+  .imageWrap {
+    max-width: 260px;
+  }
+
+  .stats {
+    gap: 1rem;
+  }
+}
+
+

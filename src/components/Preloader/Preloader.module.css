@@ -1,0 +1,177 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+  background: #0a0a0a;
+}
+
+.preloader.done {
+  pointer-events: none;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+  color: #f0ece4;
+}
+
+/* Elegant Logo Fade & Scale */
+.logoWrap {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logoIntro 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.logo {
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(200, 255, 0, 0.15));
+}
+
+@keyframes logoIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Luxury brand title reveal */
+.brandTitle {
+  display: flex;
+  gap: 0.5rem;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.brandTitle span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: letterReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.brandTitle span:nth-child(1) { animation-delay: 0.1s; }
+.brandTitle span:nth-child(2) { animation-delay: 0.18s; }
+.brandTitle span:nth-child(3) { animation-delay: 0.26s; }
+.brandTitle span:nth-child(4) { animation-delay: 0.34s; }
+.brandTitle span:nth-child(5) { animation-delay: 0.42s; }
+.brandTitle span:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes letterReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium numerical percentage display */
+.counterWrap {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  color: #c8ff00;
+  display: flex;
+  align-items: baseline;
+  margin-top: 1rem;
+}
+
+.counter {
+  font-weight: 400;
+}
+
+.counterUnit {
+  font-size: 1.5rem;
+  color: rgba(240, 236, 228, 0.4);
+  margin-left: 0.25rem;
+}
+
+/* Outgoing animation effects */
+.done .content {
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Responsive Preloader adjustments */
+@media (max-width: 768px) {
+  .content {
+    gap: 1.5rem;
+  }
+
+  .logoWrap {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Make sure the logo scales nicely */
+  .logoWrap :global(svg) {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .brandTitle {
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+  }
+
+  .counterWrap {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    gap: 1.25rem;
+  }
+
+  .logoWrap {
+    width: 70px;
+    height: 70px;
+  }
+
+  .logoWrap :global(svg) {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .brandTitle {
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+  }
+
+  .counterWrap {
+    font-size: 2.8rem;
+  }
+}
